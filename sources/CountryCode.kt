@@ -1,5 +1,6 @@
 package io.fluidsonic.country
 
+import kotlin.jvm.JvmInline
 import kotlinx.serialization.*
 import kotlinx.serialization.descriptors.*
 import kotlinx.serialization.encoding.*
@@ -13,15 +14,8 @@ import kotlinx.serialization.encoding.*
  * - [https://www.iso.org/obp/ui/]
  */
 @Serializable(CountryCodeSerializer::class)
-public class CountryCode internal constructor(private val value: String) {
-
-	override fun equals(other: Any?): Boolean =
-		this === other || (other is CountryCode && value == other.value)
-
-
-	override fun hashCode(): Int =
-		value.hashCode()
-
+@JvmInline
+public value class CountryCode internal constructor(private val value: String) {
 
 	public fun isValid(): Boolean =
 		Country.forCodeOrNull(this) != null
@@ -33,8 +27,10 @@ public class CountryCode internal constructor(private val value: String) {
 
 	public companion object {
 
-		public fun parse(string: String): CountryCode =
-			parseOrNull(string) ?: error("Invalid ISO 3166-1 alpha-2 country code format: $string")
+		public fun parse(string: String): CountryCode {
+			require(isValidFormat(string)) { "Invalid ISO 3166-1 alpha-2 country code format: $string" }
+			return CountryCode(value = string.uppercase())
+		}
 
 
 		public fun parseOrNull(string: String): CountryCode? =
@@ -58,8 +54,6 @@ public class CountryCode internal constructor(private val value: String) {
 }
 
 
-@OptIn(ExperimentalSerializationApi::class)
-@Serializer(forClass = CountryCode::class)
 internal object CountryCodeSerializer : KSerializer<CountryCode> {
 
 	override val descriptor: SerialDescriptor =

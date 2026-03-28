@@ -59,4 +59,54 @@ class CountryTests {
 	fun testToString() {
 		assertEquals(expected = "US", actual = Country.forCode("us").toString())
 	}
+
+
+	@Test
+	fun testAllCountries_count() {
+		assertEquals(expected = 249, actual = Country.all.size)
+	}
+
+
+	@Test
+	fun testAllCountries_uniqueAlpha2Codes() {
+		val alpha2Codes = Country.all.map { it.code.toString() }
+		assertEquals(expected = alpha2Codes.size, actual = alpha2Codes.toSet().size)
+	}
+
+
+	@Test
+	fun testAllCountries_uniqueAlpha3Codes() {
+		val alpha3Codes = Country.all.map { it.code(CountryCode.Format.iso3166_alpha3) }
+		assertEquals(expected = alpha3Codes.size, actual = alpha3Codes.toSet().size)
+	}
+
+
+	@Test
+	fun testAllCountries_uniqueNumericCodes() {
+		val numericCodes = Country.all.map { it.numericCode }
+		assertEquals(expected = numericCodes.size, actual = numericCodes.toSet().size)
+	}
+
+
+	@Test
+	fun testCountries_spotChecks() {
+		checkCountry(alpha2 = "US", alpha3 = "USA", numericCode = 840)
+		checkCountry(alpha2 = "DE", alpha3 = "DEU", numericCode = 276)
+		checkCountry(alpha2 = "JP", alpha3 = "JPN", numericCode = 392)
+		checkCountry(alpha2 = "BR", alpha3 = "BRA", numericCode = 76)
+		checkCountry(alpha2 = "AU", alpha3 = "AUS", numericCode = 36)
+		checkCountry(alpha2 = "ZA", alpha3 = "ZAF", numericCode = 710)
+		checkCountry(alpha2 = "IN", alpha3 = "IND", numericCode = 356)
+		checkCountry(alpha2 = "FR", alpha3 = "FRA", numericCode = 250)
+		checkCountry(alpha2 = "CN", alpha3 = "CHN", numericCode = 156)
+		checkCountry(alpha2 = "GB", alpha3 = "GBR", numericCode = 826)
+	}
+
+
+	private fun checkCountry(alpha2: String, alpha3: String, numericCode: Int) {
+		val country = Country.forCode(alpha2)
+		assertEquals(expected = alpha2, actual = country.code.toString())
+		assertEquals(expected = alpha3, actual = country.code(CountryCode.Format.iso3166_alpha3))
+		assertEquals(expected = numericCode, actual = country.numericCode)
+	}
 }

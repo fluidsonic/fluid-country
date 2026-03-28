@@ -3,7 +3,7 @@ fluid-country
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.fluidsonic.country/fluid-country?label=Maven%20Central)](https://search.maven.org/artifact/io.fluidsonic.country/fluid-country)
 [![Tests](https://github.com/fluidsonic/fluid-country/workflows/Tests/badge.svg)](https://github.com/fluidsonic/fluid-country/actions?workflow=Tests)
-[![Kotlin](https://img.shields.io/badge/Kotlin-1.8.22%20(Darwin,%20JVM,%20JS)-blue.svg)](https://github.com/JetBrains/kotlin/releases/v1.8.22)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.3-blue.svg)](https://github.com/JetBrains/kotlin/releases/v2.3.20)
 [![#fluid-libraries Slack Channel](https://img.shields.io/badge/slack-%23fluid--libraries-543951.svg?label=Slack)](https://kotlinlang.slack.com/messages/C7UDFSVT2/)
 
 Kotlin multiplatform country library.
@@ -19,7 +19,7 @@ Installation
 
 ```kotlin
 dependencies {
-	implementation("io.fluidsonic.country:fluid-country:0.13.0")
+	implementation("io.fluidsonic.country:fluid-country:0.14.0")
 }
 ```
 
@@ -27,7 +27,7 @@ Usage
 -----
 
 ```kotlin
-println(Country.fromCode("US")) // US
+println(Country.forCode("US")) // US
 ```
 
 ### `class Country`
@@ -48,7 +48,7 @@ println(country) // null
 
 ### `class CountryCode`
 
-An inline class for ISO 3166-1 alpha-2 country codes (e.g. `US` or `DE`).
+A value class for ISO 3166-1 alpha-2 country codes (e.g. `US` or `DE`).
 
 ```kotlin
 val code = CountryCode.parse("US") // throws if code has invalid format (not two latin letters)
